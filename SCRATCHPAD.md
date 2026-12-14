@@ -1,6 +1,6 @@
 # Project Scratchpad
 
-## Current Phase: MVP Complete - Ready for Review
+## Current Phase: Live site + CMS. Compliance + UI/UX polish round done (Dec 2026)
 
 ---
 
@@ -8,118 +8,81 @@
 
 ### Homepage (/)
 - [x] Age gate popup (21+, localStorage, 6hr expiry)
-- [x] Full-page hero banner (pink bg, logo, "Bakes Life Better", dual CTAs)
+- [x] Hero: cookie intro (textured SVG cookie over logo, 4 rapid chomps eat it, crumbs pile on viewport floor, scroll knocks them away), tagline, dual CTAs
 - [x] Intro section (#intro) with image carousel
-- [x] Contact section (#contact) with form
-- [x] Footer with legal text
-
-### Navigation
-- [x] Sticky nav, shrinks on scroll
-- [x] Hamburger on mobile
-- [x] Links: Home, Products, Merch (placeholder), About, .EDU, COAs, Contact
+- [x] Contact section (#contact) with form (SMTP)
 
 ### Products (/products)
-- [x] Intro blurb at top
-- [x] Toggle: list view / grid view
-- [x] 4 products with placeholder images
+- [x] Intro blurb, list/grid toggle, serving filter
+- [x] Product cards with photo carousels (/public/yum)
 - [x] "Why THC + Full-Spectrum CBD?" section
 
-### About (/about)
-- [x] Founder story
-- [x] Brand story
-- [x] Placeholder for founder photo
+### Stores (/stores)
+- [x] Store list from CMS (`content/stores.json`), city filter, Google Maps links
+- [x] Geoapify map thumbnails (lazy-loaded)
+- [x] 77 stores live (Dec 2026 import from Peculiar_Pastries_Store_Directory.csv)
 
-### .EDU (/edu)
-- [x] Full Edibles 101 content
-- [x] Dosage chart
-- [x] Tips, FAQ, all sections
+### About (/about), .EDU (/edu), COAs (/coas)
+- [x] Founder + brand story (founder image via CMS)
+- [x] Full Edibles 101 content, dosage chart, FAQ
+- [x] COA list managed via CMS (PDF uploads)
 
-### COAs (/coas)
-- [x] Placeholder page
+### Site-wide
+- [x] Sticky nav, shrinks on scroll, active-page pill, hamburger on mobile
+- [x] Footer compliance block (yellow warning box, High Moon / OCM license, HOPEline, dispensary notice)
+- [x] CMS: hidden admin (Ctrl+Shift+A), inline editing, Vercel Blob storage
+- [x] Motion: eased wheel scroll, scroll reveal, page-enter transition, sprinkle click bursts, scalloped edges
 
 ---
 
 ## TODOs (Need from User)
-- [ ] Founder photo in chef gear
-- [ ] Instagram URL
-- [ ] Facebook URL
-- [ ] Merch store URL (Wix)
-- [ ] COA PDFs when ready
-- [ ] Product image mapping/optimization
+- [ ] Instagram URL (Footer placeholder `#`)
+- [ ] Facebook URL (Footer placeholder `#`)
+- [ ] Merch store URL (Wix) - nav link commented out
+- [ ] Review CSV-sourced store names (e.g. 807 Manhattan Ave now "CULTURE HOUSE (GMJT LLC) Greenpoint BK" with flynnstoned website)
 
 ## Deferred / Later
-- [ ] Store locator feature
-- [ ] Backend CMS integration
 - [ ] Bag design assets (`BAG DESIGN PDF'S/`)
 - [ ] QR code linking strategy
-- [ ] Real product images in carousels
 
 ---
 
 ## Decisions Made
 - Brand name: Peculiar Pastries (removed "Uncle Paulie's")
 - CTA copy: "Treat Yourself" + "Explore the Batch"
-- Fonts: Eames Century Modern (Bold, Medium, Thin)
-- Logo: PNG image
+- Fonts: Eames Century Modern (Bold, Medium, Thin); compliance warning box uses Arial (required)
 - Age gate: localStorage, 6hr expiry
-- Placeholders for: founder photo, social links, merch link, product images
-
-## Image Strategy
-- Product images: Colored placeholders for now
-- User will provide optimized, renamed images later
-- Images go in /public/yum/
-
----
-
-## Tech Stack
-- Next.js 16 (App Router)
-- TypeScript
-- CSS Modules (zero external CSS libs)
-- No animation libraries (pure CSS)
+- Compliance disclosures live in the site-wide footer (covers homepage + product pages)
+- Store import: merge by default; match on License #, else street + ZIP; never blank out existing fields
+- NYC geocoded cities use the borough (Queens, Brooklyn, Bronx) instead of "New York"
+- Motion: no libraries; everything off under prefers-reduced-motion
+- Package manager: pnpm
 
 ---
 
-## File Tree (Actual)
+## File Tree
 ```
-/Uncle Paulies
-├── CLAUDE.md
-├── README.md
-├── SCRATCHPAD.md
-├── package.json
-├── next.config.ts
-├── tsconfig.json
+/peculiar_pastries
+├── CLAUDE.md / README.md / SCRATCHPAD.md
+├── package.json, pnpm-lock.yaml, pnpm-workspace.yaml
 ├── /app
-│   ├── layout.tsx
-│   ├── page.tsx
-│   ├── page.module.css
-│   ├── globals.css
-│   ├── /products
-│   │   ├── page.tsx
-│   │   └── page.module.css
-│   ├── /about
-│   │   ├── page.tsx
-│   │   └── page.module.css
-│   ├── /edu
-│   │   ├── page.tsx
-│   │   └── page.module.css
-│   └── /coas
-│       ├── page.tsx
-│       └── page.module.css
+│   ├── layout.tsx (Nav, AgeGate, Footer, Motion, CMS)
+│   ├── template.tsx (page-enter transition)
+│   ├── page.tsx + page.module.css, globals.css
+│   ├── /products /stores /about /edu /coas (page.tsx + page.module.css)
+│   └── /api (auth, cms/content, cms/stores, cms/stores/dedupe, cms/coas,
+│             upload/image, upload/pdf, map-thumb, cms-file, contact)
 ├── /components
-│   ├── Nav.tsx + Nav.module.css
-│   ├── Footer.tsx + Footer.module.css
-│   ├── AgeGate.tsx + AgeGate.module.css
-│   ├── Hero.tsx + Hero.module.css
-│   ├── ImageCarousel.tsx + ImageCarousel.module.css
-│   ├── ContactForm.tsx + ContactForm.module.css
-│   └── ProductCard.tsx + ProductCard.module.css
+│   ├── Motion.tsx, HeroCookie.tsx, Hero, Nav, Footer, AgeGate
+│   ├── ImageCarousel, ContactForm, ProductCard, StoreList, COAList
+│   ├── AboutContent, EduContent, HomeContent
+│   └── /cms (AdminBar, CMSProvider, Editable*, ProductEditor, COAManager, StoreManager)
 ├── /lib
-│   ├── products.ts
-│   └── content.ts
-├── /public
-│   ├── /fonts (Eames Century Modern .ttf files)
-│   ├── /images (logo.png, logo-with-bg.png, logo-with-bg.svg)
-│   └── /yum (empty - awaiting product photos)
+│   ├── products.ts, content.ts, carousel.ts, auth.ts
+│   └── /cms (storage.ts, data.ts, stores.ts, hooks.ts, types.ts)
+├── /scripts
+│   └── import-stores.mts (pnpm import-stores)
+├── /public (fonts, images, yum, carousel, founder.jpg)
 ├── /fonts (source font files)
 └── /resources (source PDFs - not deployed)
 ```
@@ -128,8 +91,9 @@
 
 ## Commands
 ```bash
-npm run dev      # Start dev server at localhost:3000
-npm run build    # Production build
-npm run start    # Start production server
-npm run lint     # Run ESLint
+pnpm dev                       # Dev server at localhost:3000
+pnpm build                     # Production build
+pnpm start                     # Production server
+pnpm lint                      # ESLint
+pnpm import-stores <csv> [--dry-run] [--replace] [--no-thumbs]
 ```

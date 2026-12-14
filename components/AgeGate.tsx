@@ -35,7 +35,7 @@ export default function AgeGate() {
   if (!isVisible) return null;
 
   return (
-    <div className={`${styles.overlay} ${isLeaving ? styles.leaving : ''}`}>
+    <div className={`${styles.overlay} ${isLeaving ? styles.leaving : ''}`} data-age-gate={isLeaving ? undefined : ''}>
       <div className={styles.modal}>
         <h2 className={styles.title}>Welcome to Peculiar Pastries</h2>
         <p className={styles.text}>
