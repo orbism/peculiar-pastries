@@ -4,7 +4,7 @@ import styles from './Hero.module.css';
 
 export default function Hero() {
   return (
-    <section className={styles.hero}>
+    <section className={`${styles.hero} scallop-b`}>
       <div className={styles.content}>
         <Image
           src="/images/logo.png"

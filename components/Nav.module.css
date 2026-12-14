@@ -72,7 +72,8 @@
   z-index: -1;
 }
 
-.link:hover::before {
+.link:hover::before,
+.link[aria-current='page']::before {
   transform: scale(1);
 }
 

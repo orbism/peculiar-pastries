@@ -8,7 +8,6 @@ import styles from './ProductCard.module.css';
 interface ProductCardProps {
   product: Product;
   view: 'list' | 'grid';
-  index?: number;
 }
 
 function getProductImages(flavor: string, serving: string): string[] {
@@ -19,7 +18,7 @@ function getProductImages(flavor: string, serving: string): string[] {
   return Array.from({ length: count }, (_, i) => `/yum/${prefix}_${type}_${i + 1}.jpeg`);
 }
 
-export default function ProductCard({ product, view, index = 0 }: ProductCardProps) {
+export default function ProductCard({ product, view }: ProductCardProps) {
   const [currentImage, setCurrentImage] = useState(0);
   const touchStartX = useRef<number | null>(null);
 
@@ -57,7 +56,6 @@ export default function ProductCard({ product, view, index = 0 }: ProductCardPro
   return (
     <article
       className={`${styles.card} ${styles[view]}`}
-      style={{ animationDelay: `${index * 0.1}s` }}
     >
       <div
         className={styles.imageContainer}

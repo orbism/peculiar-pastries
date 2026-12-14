@@ -22,7 +22,7 @@ export default function StoresPage() {
 
   return (
     <div className={styles.page}>
-      <section className={styles.hero}>
+      <section className={`${styles.hero} scallop-b`}>
         <h1 className={styles.title}>Find Our Cookies</h1>
         <p className={styles.subtitle}>Available at licensed NY dispensaries</p>
       </section>

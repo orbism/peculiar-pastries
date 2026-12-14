@@ -38,7 +38,7 @@ export default function ImageCarousel({
   if (images.length === 0) return null;
 
   return (
-    <div className={styles.carousel}>
+    <div className={styles.carousel} data-reveal-block>
       <div className={styles.track}>
         {images.map((src, index) => (
           <div

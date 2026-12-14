@@ -3,6 +3,7 @@ import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import AgeGate from "@/components/AgeGate";
+import Motion from "@/components/Motion";
 import { CMSProvider } from "@/components/cms/CMSProvider";
 import { AdminBar } from "@/components/cms/AdminBar";
 
@@ -17,7 +18,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <body>
         <CMSProvider>
           <AdminBar />
@@ -25,6 +26,7 @@ export default function RootLayout({
           <Nav />
           <main>{children}</main>
           <Footer />
+          <Motion />
         </CMSProvider>
       </body>
     </html>

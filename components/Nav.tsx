@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import Image from 'next/image';
 import styles from './Nav.module.css';
 
@@ -19,6 +20,7 @@ const navLinks: { href: string; label: string; external?: boolean }[] = [
 export default function Nav() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -72,6 +74,7 @@ export default function Nav() {
                 <Link
                   href={link.href}
                   className={styles.link}
+                  aria-current={pathname === link.href ? 'page' : undefined}
                   onClick={() => setIsMenuOpen(false)}
                 >
                   {link.label}

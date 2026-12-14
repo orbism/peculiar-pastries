@@ -2,7 +2,7 @@ import styles from './Footer.module.css';
 
 export default function Footer() {
   return (
-    <footer className={styles.footer}>
+    <footer className={`${styles.footer} scallop-t`}>
       <div className={styles.container}>
         <div className={styles.social}>
           {/* TODO: Add actual social links */}
@@ -18,9 +18,26 @@ export default function Footer() {
           </a>
         </div>
 
+        <div className={styles.warning} role="note">
+          <p>
+            For use only by persons 21 years of age and older. Keep out of reach of children and pets.
+            If someone accidentally consumes cannabis, contact the Poison Center. Consume responsibly.
+          </p>
+          <p>There may be health risks associated with consumption of this product.</p>
+        </div>
+
         <p className={styles.legal}>
-          Peculiar Pastries products are manufactured and distributed by High Moon Food Group,
-          a licensed New York State cannabis processor and distributor.
+          Peculiar Pastries products are manufactured and distributed by High Moon Food Group LLC.
+          <br />
+          New York State Adult-Use Cannabis Processor License OCM-PROC-24-000193
+        </p>
+
+        <p className={styles.legal}>
+          Concerned about your cannabis use? Call the New York State HOPEline at 1-877-846-7369,
+          text HOPENY to 467369, or visit{' '}
+          <a href="https://oasas.ny.gov/hopeline" target="_blank" rel="noopener noreferrer" className={styles.inlineLink}>
+            oasas.ny.gov/hopeline
+          </a>.
         </p>
 
         <p className={styles.disclaimer}>

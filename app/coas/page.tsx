@@ -22,7 +22,7 @@ export default function COAsPage() {
 
   return (
     <div className={styles.page}>
-      <section className={styles.hero}>
+      <section className={`${styles.hero} scallop-b`}>
         <h1 className={styles.title}>Certificates of Analysis</h1>
         <p className={styles.subtitle}>Lab-tested for your peace of mind</p>
       </section>

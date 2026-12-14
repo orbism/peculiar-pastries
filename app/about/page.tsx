@@ -12,7 +12,7 @@ export default async function AboutPage() {
 
   return (
     <div className={styles.page}>
-      <section className={styles.hero}>
+      <section className={`${styles.hero} scallop-b`}>
         <h1 className={styles.title}>About Us</h1>
       </section>
 

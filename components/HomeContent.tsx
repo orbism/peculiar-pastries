@@ -45,7 +45,7 @@ export function HomeContent({ initialContent }: { initialContent: HomePageConten
         </div>
       </section>
 
-      <section id="contact" className={styles.contact}>
+      <section id="contact" className={`${styles.contact} scallop-t scallop-b`}>
         <div className={styles.container}>
           <EditableText
             value={content.contactTitle}

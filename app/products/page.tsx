@@ -73,7 +73,7 @@ Artisanal edibles—because infused should still be delicious.`,
 
   return (
     <div className={styles.page}>
-      <section className={styles.hero}>
+      <section className={`${styles.hero} scallop-b`}>
         <h1 className={styles.title}>Our Cookies</h1>
       </section>
 
@@ -153,8 +153,8 @@ Artisanal edibles—because infused should still be delicious.`,
           <ProductEditor products={products} onUpdate={setProducts} />
 
           <div className={`${styles.productList} ${styles[view]}`}>
-            {filteredProducts.map((product, index) => (
-              <ProductCard key={product.id} product={product} view={view} index={index} />
+            {filteredProducts.map((product) => (
+              <ProductCard key={product.id} product={product} view={view} />
             ))}
           </div>
 

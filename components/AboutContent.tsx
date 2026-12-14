@@ -34,7 +34,7 @@ export function AboutContent({ initialContent }: { initialContent: AboutPageCont
       <section className={styles.founder}>
         <div className={styles.container}>
           <div className={styles.founderGrid}>
-            <div className={styles.founderImage}>
+            <div className={styles.founderImage} data-reveal-block>
               {content.founderImage ? (
                 <EditableImage
                   src={content.founderImage}

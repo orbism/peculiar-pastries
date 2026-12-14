@@ -12,7 +12,7 @@ export default async function EduPage() {
 
   return (
     <div className={styles.page}>
-      <section className={styles.hero}>
+      <section className={`${styles.hero} scallop-b`}>
         <h1 className={styles.title}>Edibles 101</h1>
         <p className={styles.subtitle}>How to Enjoy Peculiar Pastries Responsibly</p>
       </section>

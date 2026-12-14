@@ -130,6 +130,8 @@ export function StoreList({ stores }: StoreListProps) {
                     className={styles.thumb}
                     width={180}
                     height={108}
+                    loading="lazy"
+                    decoding="async"
                   />
                 </a>
               ) : (

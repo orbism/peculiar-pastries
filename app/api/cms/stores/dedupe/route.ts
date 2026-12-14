@@ -1,13 +1,7 @@
 import { NextResponse } from 'next/server';
-import { storageGetJson, storagePutJson } from '@/lib/cms/storage';
 import { verifySession } from '@/lib/auth';
+import { getStoredStores, saveStores } from '@/lib/cms/stores';
 import type { StoreLocation } from '@/lib/cms/types';
-
-const STORES_KEY = 'content/stores.json';
-
-async function getStores(): Promise<StoreLocation[]> {
-  return (await storageGetJson<StoreLocation[]>(STORES_KEY)) ?? [];
-}
 
 function findDuplicateGroups(stores: StoreLocation[]) {
   // Group by licenseNumber first, then by name+address
@@ -44,7 +38,7 @@ export async function GET() {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
-  const stores = await getStores();
+  const stores = await getStoredStores();
   const groups = findDuplicateGroups(stores);
   const totalDupes = groups.reduce((sum, g) => sum + g.stores.length - 1, 0);
 
@@ -56,7 +50,7 @@ export async function POST() {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
-  const stores = await getStores();
+  const stores = await getStoredStores();
   const groups = findDuplicateGroups(stores);
 
   // Collect IDs to remove (all but first in each group)
@@ -68,7 +62,7 @@ export async function POST() {
   }
 
   const deduped = stores.filter((s) => !toRemove.has(s.id));
-  await storagePutJson(STORES_KEY, deduped);
+  await saveStores(deduped);
 
   return NextResponse.json({ removed: toRemove.size, kept: deduped.length });
 }
